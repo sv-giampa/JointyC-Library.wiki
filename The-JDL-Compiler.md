@@ -20,7 +20,8 @@ The definition of the language name, could be followed by some optional directiv
 
 The import directive allows to compile another jdl file, to include the rules of another language into the current one.
 This is useful to design languages in a modular style, and to allow the jdl code reusability.
-For instance, imagine you have defined a language for arithmetical expression. In this case you could create many interpreters for this same language. An interpreter could evaluate the expression on the fly. Another one could translate it in assembly or in a machine language. In booth cases the language specifics are the same. In the second case, the expresisons language could be a part of a more complex, peraphs object-oriented, language. In this case, the complex language should integrate the expressions language through an import directive. More details and examples are available in some tutorial.
+
+For instance, imagine you have defined a language for arithmetical expressions. In this case you could create many interpreters for this same language. An interpreter could evaluate the expression on the fly. Another one could translate it in assembly or in a machine language. In booth cases the language specifics are the same. In the second case, the expresisons language could be a part of a more complex, peraphs object-oriented, language. In this case, the complex language should integrate the expressions language through an import directive. More details and examples are available in some tutorial.
 
 ### Lexicon
 
