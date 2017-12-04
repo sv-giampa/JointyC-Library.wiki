@@ -1,7 +1,7 @@
 The true strength of JauntyC is the Jaunty Definition Language Compiler, which allows to write the language specifics, defining lexicon and grammar, and to compile a parser from them. In this way it is possible change or extend the application language without worry about the parser. It is automatically recompiled at runtime, when your application creates it.
 
 ## The Jaunty Definition Language
-A JDL source should inserted in a *.jdl file. A *.jdl file is composed by three main parts:
+A JDL source should inserted in a *.jdl file. A *.jdl file is composed by three main parts, in this order:
 1. Header
 2. Lexicon
 3. Grammar
