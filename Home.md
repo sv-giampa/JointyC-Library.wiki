@@ -2,7 +2,7 @@
 
 In this wiki, you can find tutorials, documentation and other useful details about the JauntyC Library.
 
-## What is JauntyC?
+## Overview
 JauntyC is a Java library useful to design and maintain compilers in your Java projects.
 
 It is divided in two main modules:
