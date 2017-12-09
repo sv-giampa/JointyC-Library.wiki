@@ -78,7 +78,12 @@ lexicon:{
     nonSkippable = /[^\s]/$;
 }
 ```
-The `nonSkippable` type says the lexer cannot skip the `/*<any string>*/` and `//<any string> <newline>` tokens, because they are not indifferent to the language. But you want ignore the comments, because they have no important semantic mean in the scope of the compiling task. Then you can define the skippable `comment` token to override the `nonSkippable` rule, only for tokens that match the regex sepcified by the `comment` type itself.
+The `nonSkippable` type says the lexer cannot skip `/*<any string>*/`, `//<any string> <newline>` and any other non blank token, because they are not indifferent to the language. But you want ignore the comments, because they have no important semantic mean in the scope of the compiling task. Then you can define the skippable `comment` token to override the `nonSkippable` rule, only for tokens that match the regex sepcified by the `comment` type itself.
+
+## Grammar
+
+## JDL Example
+Follows a very simple *.jdl example file, to explain its entire composition:
 
 ```
 //start of header
@@ -90,13 +95,21 @@ import "<another import>";
 
 //start of lexicon
 lexicon:{
-   <lexicon rules>
+   type1 = /regex1/$, "type1";
+   type2 = /regex2/$, "type2";
+
+   <...other lexicon rules...>
 }
 //end of lexicon
 
 //start of grammar
 grammar:{
-   <grammar rules (BNF)>
+   axiom = nonTerm1 $type2;
+   axiom = $type1;
+
+   nonTerm1 = $type1 nonTerm2 | $type2 axiom;
+  
+   <...other grammar rules (e.g. nonTerm2)...>
 }
 //end of grammar
 
