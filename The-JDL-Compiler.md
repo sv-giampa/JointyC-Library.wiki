@@ -80,6 +80,34 @@ lexicon:{
 ```
 The `nonSkippable` type says the lexer cannot skip `/*<any string>*/`, `//<any string> <newline>` and any other non blank token, because they are not indifferent to the language. But you want ignore the comments, because they have no important semantic mean in the scope of the compiling task. Then you can define the skippable `comment` token to override the `nonSkippable` rule, only for tokens that match the regex sepcified by the `comment` type itself.
 
+### Composite types
+Alternatively to single regex, a type can be declared as a composition of more types or regex in the following way:
+```
+compositeType = < [type,regex] [|,&] [type,regex] [|,&] ...>, "description";
+```
+the list between `<>` symbols can contain conjunctions (`&`) or disjunctions (`|`) of already defined types or regex,. Follows a simple example on composite types definition:
+```
+add = /\+/$;
+sub = /\-/$;
+mod = /\%/$;
+
+operator = <add | sub | /\*/$ | /\//$ | mod | /\^/$>, "arithmetical operator";
+```
+The example above defines three arithmetical operators for addition, subtraction and modulus, the defines a more generic concept of operator. For the definition of a generic operator are used the already defined types and three regex for multiplication (`*`), division (`/`) and power (`^`). The same result of the above example can be obtained by defining the equivalent regex for the `operator` type:
+```
+add = /\+/$;
+sub = /\-/$;
+mod = /\%/$;
+
+operator = /\+|\-|\*|\/|\%|\^/$, "arithmetical operator";
+```
+In this configuration a change to an operator must be replicated into the `operator` type, resulting in a difficult maintenance for more complex lexicons.
+
+The composite operator definition offers a better method to modify or extend the lexicon of a language than the explicit declaration of a regex that is dependent by other types.
+
+### Why default skips?
+
+
 ## Grammar
 
 ## JDL Example
