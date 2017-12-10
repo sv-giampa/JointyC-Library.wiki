@@ -18,7 +18,7 @@ The three parts are described in details in the following paragraphs.
 JDL supports Java/C-like commentation in the forms `/*<comment>*/` and `//<comment> <newline>`.
 
 ## Header
-The fisrt row of the header, and then of the *.jdl file, contains the language name definition:
+The first row of the header, and then of the *.jdl file, contains the language name definition:
 
 ```
 language: nameOfYourLanguage;
@@ -37,7 +37,7 @@ This is useful to design languages in a modular style, and to allow the jdl code
 For instance, imagine you have defined a language for arithmetical expressions. In this case you could create many interpreters for this same language. An interpreter could evaluate the expression on the fly. Another one could translate it in assembly or in a machine language. In both cases the language specifics are the same. In the second case, the expressions language could be a part of a more complex, peraphs object-oriented, language. In this case, the complex language should integrate the expressions language through an import directive. More details and examples are available in some tutorial.
 
 ## Lexicon
-To specifiy the lexicon of your language, it must be declared just after the header. The lexicon must be specified in the following way:
+To specifiy the lexicon of your language, you must declare it just after the header. The lexicon must be specified in the following way:
 
 ```
 //end of header
@@ -48,7 +48,7 @@ lexicon:{
 }
 //end of lexicon
 ```
-The JDL introduce the concept of "type of token", already used by other compiler compilers. In other words, the lexical analysis consists in a classification of the found tokens. Each lexicon rule defines a type through the definition of a regular expression or a composition of other types and regular expressions. The language for regular expressions depends on the implementation of the lexer used by the JDL Compiler. Actually, the JDL exports the Java regular expression language, exactly. A very simple way to define a lexicon rule is the following:
+The JDL introduces the concept of "type of token", already used by other compiler compilers. In other words, the lexical analysis consists in a classification of the found tokens. Each lexicon rule defines a type through the definition of a regular expression or a composition of other types and regular expressions. The language for regular expressions depends on the implementation of the lexer used by the JDL Compiler. Actually, the JDL exports the Java regular expression language, exactly. A very simple way to define a lexicon rule is the following:
 ```
 myType = /myRegex/$;
 ```
@@ -163,12 +163,14 @@ where the `|` symbol represents a disjunction between two production sequences, 
 
 The first rule appearing in the grammar (`declaration` in the above example) is called axiom. It is the first production rule the parser will try to match the input string.
 
-The JDL Compiler is based on the StandardParser class of the analysis framework.
+According to the software engineering principles, JDL does not and it want not support a lexerless approach. Even better JDL does not allow to specify ground terminal directly in grammar rules, as the standard BNF do. In fact, each terminal token, can be used as a grammar product if and onl if it is binded to a lexicon token type. This allows to have a more clear structure of the language and to reduce programming errors.
 
-See the provided tutorials to get more specific details.
+The JDL Compiler uses the StandardParser class of the analysis framework.
+
+See the provided tutorials to get more specific details about grammar implementations.
 
 ## JDL Example
-Follows a very simple *.jdl example file, to explain its entire composition:
+Here follows a very simple *.jdl example file, to explain its entire composition:
 
 ```
 //start of header
