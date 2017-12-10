@@ -14,6 +14,9 @@ A JDL source should inserted in a *.jdl file. A *.jdl file is composed by three 
 
 The three parts are described in details in the following paragraphs.
 
+## Comments
+JDL supports Java/C-like commentation in the forms `/*<comment>*/` and `//<comment> <newline>`.
+
 ## Header
 The fisrt row of the header, and then of the *.jdl file, contains the language name definition:
 
@@ -43,6 +46,7 @@ To specifiy the lexicon of your language, it must be declared just after the hea
 lexicon:{
    <lexicon rules>
 }
+//end of lexicon
 ```
 The JDL introduce the concept of "type of token", already used by other compiler compilers. In other words, the lexical analysis consists in a classification of the found tokens. Each lexicon rule defines a type through the definition of a regular expression or a composition of other types and regular expressions. The language for regular expressions depends on the implementation of the lexer used by the JDL Compiler. Actually, the JDL exports the Java regular expression language, exactly. A very simple way to define a lexicon rule is the following:
 ```
@@ -60,7 +64,7 @@ The StandardLexer, used by the JDL Compiler, assumes that each non defined symbo
 ```
 type = /hello/$;
 ```
-then the string `"abc helloworld` will be lexed as `"hello"`. This may seems frustrating, but it semplify the definition of more complex lexicons. The lexer can be instructed of the non-skippable characters sequences, by simply adding a rule such as:
+then the string `"abc helloworld` will be lexed as `"hello"`. This may seems difficult to understand, but this approach simplifies the construction of many particular lexicon rules. The lexer can be instructed for non-skippable characters sequences, by simply adding a rule such as:
 ```
 nonSkippable = /[^\s]/$;
 ```
@@ -109,6 +113,59 @@ The composite operator definition offers a better method to modify or extend the
 
 
 ## Grammar
+Grammar rules must be specified just after the lexicon in the following way:
+```
+//end of lexicon
+
+//start of grammar
+grammar:{
+    <grammar rules>
+}
+//end of grammar
+```
+The JDL notation for grammar rules is based on the BNF (Backus-Naur Form) notation. So, a grammar rule is composed by a head, a production symbol (`=`) and a sequence of terminal and non-terminal symbols. As in BNF, a non-terminal symbol is the head of another grammar rule. A terminal symbol identifies a token type and must be prefixed by a `$` symbol.
+
+For example:
+```
+lexicon:{
+    int = /int/$;
+    double = /double/$;
+    varName = /[a-zA-Z_][a-zA-Z0-9_]*/$;
+}
+grammar:{
+    declaration = type $varName;
+    type = $int;
+    type = $double;
+}
+```
+The above language, is defined by two lexicon rules and three grammar rules. The parser created by this languge will recognize the following strings:
+```
+"int a"
+"int b3"
+"double a"
+... and so on ...
+```
+The above grammar says that:
+* a declaration is composed by a type, followed by a (terminal) variable name;
+* a type can be "int"
+* a type can be "double"
+
+the same rules can be rewritten in the following, exactly equivalent, form:
+```
+//lexicon
+
+grammar:{
+    declaration = type $varName;
+    type = $int | $double;
+}
+```
+where the `|` symbol represents a disjunction between two production sequences, exactly as in regular expressions (see something about BNF: https://en.wikipedia.org/wiki/Backus%E2%80%93Naur_form).
+
+The first rule appearing in the grammar (`declaration` in the above example) is called axiom. It is the first production rule the parser will try to match the input string.
+
+The JDL Compiler is based on the StandardParser class of the analysis framework.
+
+See the provided tutorials to get more specific details.
 
 ## JDL Example
 Follows a very simple *.jdl example file, to explain its entire composition:
