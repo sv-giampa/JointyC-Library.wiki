@@ -25,4 +25,4 @@ The JoinyC Library allows you to adopt always the same project pattern to design
 
 3) Write the interpreter class for your language: it defines the methods that are called by the semantic analyzer of JointyC in a syntax-driven way, and builds the actual memory model, as you defined it.
 
-In simpler words, by using JointyC Library, the developer can concentrate his attention to the definition of the memory model and on the semantic rather than on the definition of a complex stack machine to realize the parser and/or the lexer, obtainig a perfect separation beetween the language definition and its interpretation.
+In simpler words, by using JointyC Library, the developer can concentrate his attention to the definition of the memory model and on the semantic rather than on the definition of a complex stack machine to realize the parser and/or the lexer, obtainig a perfect separation beetween the language definition and its interpretations.
